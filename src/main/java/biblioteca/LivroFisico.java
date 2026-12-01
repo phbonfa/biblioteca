@@ -1,7 +1,6 @@
 package biblioteca;
 
 public class LivroFisico extends Livro {
-
     private int numeroPaginas;
 
     public LivroFisico(Integer codigo, String titulo, String autor, Float valorAquisicao,
@@ -16,13 +15,8 @@ public class LivroFisico extends Livro {
         this.numeroPaginas = numeroPaginas;
     }
 
-    public int getNumeroPaginas() {
-        return numeroPaginas;
-    }
-
-    public void setNumeroPaginas(int numeroPaginas) {
-        this.numeroPaginas = numeroPaginas;
-    }
+    public int getNumeroPaginas() { return numeroPaginas; }
+    public void setNumeroPaginas(int numeroPaginas) { this.numeroPaginas = numeroPaginas; }
 
     @Override
     public String aceitar(AcervoVisitor visitor) {

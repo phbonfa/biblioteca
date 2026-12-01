@@ -3,12 +3,7 @@ package biblioteca;
 import java.util.Stack;
 
 public class HistoricoLivro {
-
-    private Stack<LivroMemento> historico;
-
-    public HistoricoLivro() {
-        this.historico = new Stack<>();
-    }
+    private Stack<LivroMemento> historico = new Stack<>();
 
     public void salvar(LivroMemento memento) {
         this.historico.push(memento);

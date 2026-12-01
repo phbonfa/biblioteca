@@ -1,7 +1,6 @@
 package biblioteca;
 
 public class LivroDigital extends Livro {
-
     private String formatoArquivo;
     private boolean dominioPublico;
 
@@ -20,21 +19,10 @@ public class LivroDigital extends Livro {
         this.dominioPublico = dominioPublico;
     }
 
-    public String getFormatoArquivo() {
-        return formatoArquivo;
-    }
-
-    public void setFormatoArquivo(String formatoArquivo) {
-        this.formatoArquivo = formatoArquivo;
-    }
-
-    public boolean isDominioPublico() {
-        return dominioPublico;
-    }
-
-    public void setDominioPublico(boolean dominioPublico) {
-        this.dominioPublico = dominioPublico;
-    }
+    public String getFormatoArquivo() { return formatoArquivo; }
+    public void setFormatoArquivo(String formatoArquivo) { this.formatoArquivo = formatoArquivo; }
+    public boolean isDominioPublico() { return dominioPublico; }
+    public void setDominioPublico(boolean dominioPublico) { this.dominioPublico = dominioPublico; }
 
     @Override
     public String aceitar(AcervoVisitor visitor) {

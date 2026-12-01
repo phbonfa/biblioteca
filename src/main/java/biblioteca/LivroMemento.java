@@ -1,7 +1,6 @@
 package biblioteca;
 
 public class LivroMemento {
-
     private final String titulo;
     private final String autor;
     private final Float valorAquisicao;
@@ -17,23 +16,9 @@ public class LivroMemento {
         this.estadoSalvo = estadoSalvo;
     }
 
-    public String getTitulo() {
-        return titulo;
-    }
-
-    public String getAutor() {
-        return autor;
-    }
-
-    public Float getValorAquisicao() {
-        return valorAquisicao;
-    }
-
-    public Float getValorReposicao() {
-        return valorReposicao;
-    }
-
-    public LivroEstado getEstadoSalvo() {
-        return estadoSalvo;
-    }
+    public String getTitulo() { return titulo; }
+    public String getAutor() { return autor; }
+    public Float getValorAquisicao() { return valorAquisicao; }
+    public Float getValorReposicao() { return valorReposicao; }
+    public LivroEstado getEstadoSalvo() { return estadoSalvo; }
 }

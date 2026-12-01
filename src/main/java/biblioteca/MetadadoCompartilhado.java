@@ -1,7 +1,6 @@
 package biblioteca;
 
 public class MetadadoCompartilhado {
-
     private String genero;
     private String editora;
 
@@ -10,11 +9,6 @@ public class MetadadoCompartilhado {
         this.editora = editora;
     }
 
-    public String getGenero() {
-        return genero;
-    }
-
-    public String getEditora() {
-        return editora;
-    }
+    public String getGenero() { return genero; }
+    public String getEditora() { return editora; }
 }

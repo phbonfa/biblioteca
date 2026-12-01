@@ -4,13 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SecaoAcervo implements ItemAcervo {
-
     private String nome;
-    private List<ItemAcervo> itens;
+    private List<ItemAcervo> itens = new ArrayList<>();
 
     public SecaoAcervo(String nome) {
         this.nome = nome;
-        this.itens = new ArrayList<>();
     }
 
     public void addItem(ItemAcervo item) {
@@ -19,14 +17,6 @@ public class SecaoAcervo implements ItemAcervo {
 
     public List<ItemAcervo> getItens() {
         return this.itens;
-    }
-
-    public String getNome() {
-        return this.nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
     }
 
     @Override

@@ -5,29 +5,18 @@ import java.util.Iterator;
 import java.util.List;
 
 public class Inventario implements Iterable<Livro> {
-
     private List<Livro> livros;
 
-    public Inventario(List<Livro> livros) {
-        this.livros = livros;
-    }
-
-    public Inventario() {
-        this.livros = BD.getInstance().getTodosLivros();
-    }
+    public Inventario(List<Livro> livros) { this.livros = livros; }
+    public Inventario() { this.livros = BD.getInstance().getTodosLivros(); }
 
     @Override
-    public Iterator<Livro> iterator() {
-        return this.livros.iterator();
-    }
+    public Iterator<Livro> iterator() { return this.livros.iterator(); }
 
     public int contarTotalLivros() {
         int quantidade = 0;
         Iterator<Livro> it = this.livros.iterator();
-        while (it.hasNext()) {
-            it.next();
-            quantidade++;
-        }
+        while (it.hasNext()) { it.next(); quantidade++; }
         return quantidade;
     }
 
@@ -35,10 +24,7 @@ public class Inventario implements Iterable<Livro> {
         int quantidade = 0;
         Iterator<Livro> it = this.livros.iterator();
         while (it.hasNext()) {
-            Livro livro = it.next();
-            if (livro.getEstado() == LivroEstadoDisponivel.getInstance()) {
-                quantidade++;
-            }
+            if (it.next().getEstado() == LivroEstadoDisponivel.getInstance()) quantidade++;
         }
         return quantidade;
     }

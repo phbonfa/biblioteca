@@ -1,0 +1,26 @@
+package biblioteca;
+
+public class DiretorBiblioteca extends FuncionarioAprovador {
+
+    private String nome;
+
+    public DiretorBiblioteca(String nome, FuncionarioAprovador superior) {
+        this.nome = nome;
+        this.listaSolicitacoes.add("Descarte Acervo");
+        this.listaSolicitacoes.add("Isenção Multa Total");
+        setSuperior(superior);
+    }
+
+    public DiretorBiblioteca(FuncionarioAprovador superior) {
+        this("Diretor", superior);
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    @Override
+    public String getDescricaoCargo() {
+        return "Diretor da Biblioteca";
+    }
+}

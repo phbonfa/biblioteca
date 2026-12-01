@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class MetadadoFactory {
-
     private static Map<String, MetadadoCompartilhado> metadados = new HashMap<>();
 
     public static MetadadoCompartilhado getMetadado(String genero, String editora) {
@@ -17,11 +16,6 @@ public class MetadadoFactory {
         return metadado;
     }
 
-    public static int getTotalMetadados() {
-        return metadados.size();
-    }
-
-    public static void limparPool() {
-        metadados.clear();
-    }
+    public static int getTotalMetadados() { return metadados.size(); }
+    public static void limparPool() { metadados.clear(); }
 }
