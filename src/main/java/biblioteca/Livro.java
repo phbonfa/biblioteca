@@ -43,7 +43,6 @@ public abstract class Livro extends Observable implements ILivro, ItemAcervo, Cl
         this.taxaDiaria = objeto.taxaDiaria;
     }
 
-    // Proxy
     @Override
     public List<String> obterDadosCatalograficos() {
         return Arrays.asList(
@@ -58,7 +57,6 @@ public abstract class Livro extends Observable implements ILivro, ItemAcervo, Cl
         return Arrays.asList(this.valorAquisicao, this.valorReposicao);
     }
 
-    // State + Observer
     public void setEstado(LivroEstado novoEstado) {
         this.estado = novoEstado;
         if (novoEstado == LivroEstadoDisponivel.getInstance()) {
@@ -103,7 +101,6 @@ public abstract class Livro extends Observable implements ILivro, ItemAcervo, Cl
         return this.estado.descartar(this);
     }
 
-    // Memento (Originator)
     public LivroMemento salvarEstado() {
         return new LivroMemento(
             this.titulo,
@@ -122,24 +119,20 @@ public abstract class Livro extends Observable implements ILivro, ItemAcervo, Cl
         this.estado = memento.getEstadoSalvo();
     }
 
-    // Multa direta (sem Interpreter)
     public double calcularMulta() {
         return this.diasAtraso * this.taxaDiaria;
     }
 
-    // Composite (Leaf)
     @Override
     public String exibirEstrutura() {
         return "Livro [" + this.codigo + "]: " + this.titulo + " - " + this.autor;
     }
 
-    // Prototype
     @Override
     public Livro clone() throws CloneNotSupportedException {
         return (Livro) super.clone();
     }
 
-    // Visitor (contrato para Parte 2)
     public abstract String aceitar(AcervoVisitor visitor);
 
     public Integer getCodigo() {

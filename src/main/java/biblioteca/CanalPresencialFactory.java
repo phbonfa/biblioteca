@@ -1,0 +1,10 @@
+package biblioteca;
+
+public class CanalPresencialFactory implements CanalOperacaoFactory {
+
+    @Override
+    public Livro criarLivro(Integer codigo, String titulo, String autor, Float valorAquisicao,
+                            Float valorReposicao, MetadadoCompartilhado metadado) {
+        return new LivroFisico(codigo, titulo, autor, valorAquisicao, valorReposicao, metadado);
+    }
+}

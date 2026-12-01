@@ -1,6 +1,7 @@
 package biblioteca;
 
 public class MetadadoCompartilhado {
+
     private String genero;
     private String editora;
 
