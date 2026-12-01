@@ -1,4 +1,208 @@
 package biblioteca;
 
-public class Livro {
+import java.util.Arrays;
+import java.util.List;
+import java.util.Observable;
+
+public abstract class Livro extends Observable implements ILivro, ItemAcervo, Cloneable {
+
+    private Integer codigo;
+    private String titulo;
+    private String autor;
+    private Float valorAquisicao;
+    private Float valorReposicao;
+
+    private MetadadoCompartilhado metadado;
+    private LivroEstado estado;
+
+    private double diasAtraso;
+    private double taxaDiaria;
+
+    public Livro(Integer codigo, String titulo, String autor, Float valorAquisicao,
+                 Float valorReposicao, MetadadoCompartilhado metadado) {
+        this.codigo = codigo;
+        this.titulo = titulo;
+        this.autor = autor;
+        this.valorAquisicao = valorAquisicao;
+        this.valorReposicao = valorReposicao;
+        this.metadado = metadado;
+        this.taxaDiaria = 2.0;
+        this.estado = LivroEstadoCadastrado.getInstance();
+    }
+
+    public Livro(int codigo) {
+        this.codigo = codigo;
+        Livro objeto = BD.getInstance().getLivro(codigo);
+        this.titulo = objeto.titulo;
+        this.autor = objeto.autor;
+        this.valorAquisicao = objeto.valorAquisicao;
+        this.valorReposicao = objeto.valorReposicao;
+        this.metadado = objeto.metadado;
+        this.estado = objeto.estado;
+        this.diasAtraso = objeto.diasAtraso;
+        this.taxaDiaria = objeto.taxaDiaria;
+    }
+
+    // Proxy
+    @Override
+    public List<String> obterDadosCatalograficos() {
+        return Arrays.asList(
+            this.titulo,
+            this.autor,
+            this.metadado != null ? this.metadado.getGenero() : "Geral"
+        );
+    }
+
+    @Override
+    public List<Float> obterDadosPatrimoniais(Bibliotecario bibliotecario) {
+        return Arrays.asList(this.valorAquisicao, this.valorReposicao);
+    }
+
+    // State + Observer
+    public void setEstado(LivroEstado novoEstado) {
+        this.estado = novoEstado;
+        if (novoEstado == LivroEstadoDisponivel.getInstance()) {
+            setChanged();
+            notifyObservers("O livro '" + this.titulo + "' está disponível!");
+        }
+    }
+
+    public LivroEstado getEstado() {
+        return this.estado;
+    }
+
+    public boolean cadastrar() {
+        return this.estado.cadastrar(this);
+    }
+
+    public boolean disponibilizar() {
+        return this.estado.disponibilizar(this);
+    }
+
+    public boolean reservar() {
+        return this.estado.reservar(this);
+    }
+
+    public boolean alugar() {
+        return this.estado.alugar(this);
+    }
+
+    public boolean vender() {
+        return this.estado.vender(this);
+    }
+
+    public boolean restaurar() {
+        return this.estado.restaurar(this);
+    }
+
+    public boolean extraviar() {
+        return this.estado.extraviar(this);
+    }
+
+    public boolean descartar() {
+        return this.estado.descartar(this);
+    }
+
+    // Memento (Originator)
+    public LivroMemento salvarEstado() {
+        return new LivroMemento(
+            this.titulo,
+            this.autor,
+            this.valorAquisicao,
+            this.valorReposicao,
+            this.estado
+        );
+    }
+
+    public void restaurarEstado(LivroMemento memento) {
+        this.titulo = memento.getTitulo();
+        this.autor = memento.getAutor();
+        this.valorAquisicao = memento.getValorAquisicao();
+        this.valorReposicao = memento.getValorReposicao();
+        this.estado = memento.getEstadoSalvo();
+    }
+
+    // Multa direta (sem Interpreter)
+    public double calcularMulta() {
+        return this.diasAtraso * this.taxaDiaria;
+    }
+
+    // Composite (Leaf)
+    @Override
+    public String exibirEstrutura() {
+        return "Livro [" + this.codigo + "]: " + this.titulo + " - " + this.autor;
+    }
+
+    // Prototype
+    @Override
+    public Livro clone() throws CloneNotSupportedException {
+        return (Livro) super.clone();
+    }
+
+    // Visitor (contrato para Parte 2)
+    public abstract String aceitar(AcervoVisitor visitor);
+
+    public Integer getCodigo() {
+        return codigo;
+    }
+
+    public void setCodigo(Integer codigo) {
+        this.codigo = codigo;
+    }
+
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
+    }
+
+    public String getAutor() {
+        return autor;
+    }
+
+    public void setAutor(String autor) {
+        this.autor = autor;
+    }
+
+    public Float getValorAquisicao() {
+        return valorAquisicao;
+    }
+
+    public void setValorAquisicao(Float valorAquisicao) {
+        this.valorAquisicao = valorAquisicao;
+    }
+
+    public Float getValorReposicao() {
+        return valorReposicao;
+    }
+
+    public void setValorReposicao(Float valorReposicao) {
+        this.valorReposicao = valorReposicao;
+    }
+
+    public MetadadoCompartilhado getMetadado() {
+        return metadado;
+    }
+
+    public void setMetadado(MetadadoCompartilhado metadado) {
+        this.metadado = metadado;
+    }
+
+    public double getDiasAtraso() {
+        return diasAtraso;
+    }
+
+    public void setDiasAtraso(double diasAtraso) {
+        this.diasAtraso = diasAtraso;
+    }
+
+    public double getTaxaDiaria() {
+        return taxaDiaria;
+    }
+
+    public void setTaxaDiaria(double taxaDiaria) {
+        this.taxaDiaria = taxaDiaria;
+    }
 }
