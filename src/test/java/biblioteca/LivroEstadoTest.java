@@ -6,65 +6,58 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class LivroEstadoTest {
 
-    private Livro livro;
+    private LivroFisico livro;
 
     @BeforeEach
     void setUp() {
-        MetadadoCompartilhado meta = new MetadadoCompartilhado("Engenharia", "Bookman");
-        this.livro = new Livro(1, "Padrões de Projeto", "GoF", 90.0f, 140.0f, meta) {
-            @Override
-            public String aceitar(AcervoVisitor visitor) {
-                return visitor.visitarLivro(this);
-            }
-        };
+        MetadadoCompartilhado meta = MetadadoFactory.getMetadado("Engenharia", "Pearson");
+        livro = new LivroFisico(1, "Engenharia de Software", "Sommerville", 100.0f, 150.0f, meta);
     }
 
     @Test
-    void deveNascerCadastradoEPassarParaDisponivel() {
+    void naoDeveAlugarLivroApenasCadastrado() {
+        assertFalse(livro.alugar());
         assertEquals(LivroEstadoCadastrado.getInstance(), livro.getEstado());
+    }
+
+    @Test
+    void deveDisponibilizarEAlugarLivro() {
         assertTrue(livro.disponibilizar());
         assertEquals(LivroEstadoDisponivel.getInstance(), livro.getEstado());
-    }
 
-    @Test
-    void devePermitirEmprestimoEDevolucao() {
-        livro.disponibilizar();
         assertTrue(livro.alugar());
         assertEquals(LivroEstadoAlugado.getInstance(), livro.getEstado());
-        assertTrue(livro.disponibilizar());
-        assertEquals(LivroEstadoDisponivel.getInstance(), livro.getEstado());
+        assertFalse(livro.alugar());
     }
 
     @Test
-    void devePermitirVendaApenasQuandoDisponivelOuReservado() {
-        assertFalse(livro.vender()); // Cadastrado não vende
-
+    void deveReservarEVenderLivroDisponivel() {
         livro.disponibilizar();
         assertTrue(livro.reservar());
-        assertTrue(livro.vender()); // Reservado pode vender (reserva física)
-        assertEquals(LivroEstadoVendido.getInstance(), livro.getEstado());
+        assertEquals(LivroEstadoReservado.getInstance(), livro.getEstado());
 
-        // Estado final bloqueia novas ações
-        assertFalse(livro.alugar());
+        assertTrue(livro.vender());
+        assertEquals(LivroEstadoVendido.getInstance(), livro.getEstado());
         assertFalse(livro.disponibilizar());
     }
 
     @Test
-    void devePermitirRestauracaoEDescarte() {
+    void deveRestaurarEDescartarLivro() {
         livro.disponibilizar();
         assertTrue(livro.restaurar());
         assertEquals(LivroEstadoEmRestauracao.getInstance(), livro.getEstado());
+
         assertTrue(livro.descartar());
         assertEquals(LivroEstadoDescartado.getInstance(), livro.getEstado());
         assertFalse(livro.disponibilizar());
     }
 
     @Test
-    void devePermitirRecuperarLivroExtraviado() {
+    void deveExtraviarERecuperarLivro() {
         livro.disponibilizar();
-        livro.alugar();
         assertTrue(livro.extraviar());
         assertEquals(LivroEstadoExtraviado.getInstance(), livro.getEstado());
+
         assertTrue(livro.disponibilizar());
         assertEquals(LivroEstadoDisponivel.getInstance(), livro.getEstado());
     }

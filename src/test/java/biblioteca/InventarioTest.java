@@ -23,7 +23,6 @@ class InventarioTest {
         livro2.disponibilizar();
 
         livro3 = new LivroDigital(3, "Sistemas Operacionais", "Tanenbaum", 90.0f, 120.0f, meta);
-        // livro3 permanece Cadastrado (não disponível)
     }
 
     @Test

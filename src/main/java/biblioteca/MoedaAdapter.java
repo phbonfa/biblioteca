@@ -8,6 +8,9 @@ public class MoedaAdapter extends PrecoReal {
     public MoedaAdapter(IPrecoMoeda precoDolar, float cotacaoDolar) {
         this.precoDolar = precoDolar;
         this.cotacaoDolar = cotacaoDolar;
+        if (this.precoDolar != null) {
+            this.recuperarValorEmReal();
+        }
     }
 
     public MoedaAdapter(IPrecoMoeda precoDolar) {

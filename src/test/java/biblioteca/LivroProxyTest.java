@@ -7,39 +7,31 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class LivroProxyTest {
 
-    private Livro criarLivroExemplo(int codigo) {
-        MetadadoCompartilhado meta = new MetadadoCompartilhado("Computação", "Alta Books");
-        return new Livro(codigo, "Clean Code", "Robert Martin", 80.0f, 120.0f, meta) {
-            @Override
-            public String aceitar(AcervoVisitor visitor) {
-                return visitor.visitarLivro(this);
-            }
-        };
-    }
-
     @BeforeEach
     void setUp() {
         BD.getInstance().limparBanco();
-        BD.getInstance().addLivro(criarLivroExemplo(10));
+        MetadadoCompartilhado meta = MetadadoFactory.getMetadado("Computação", "Novatec");
+        LivroFisico livro = new LivroFisico(50, "Clean Code", "Robert Martin", 80.0f, 120.0f, meta);
+        BD.getInstance().addLivro(livro);
     }
 
     @Test
-    void deveRetornarDadosCatalograficosPublicos() {
-        LivroProxy proxy = new LivroProxy(10);
+    void deveRetornarDadosCatalograficosDoLivro() {
+        LivroProxy proxy = new LivroProxy(50);
         assertEquals(Arrays.asList("Clean Code", "Robert Martin", "Computação"), proxy.obterDadosCatalograficos());
     }
 
     @Test
-    void deveRetornarDadosPatrimoniaisParaBibliotecario() {
-        Bibliotecario bibliotecario = new Bibliotecario(1, "Fernanda");
-        LivroProxy proxy = new LivroProxy(10);
+    void deveRetornarDadosPatrimoniaisParaBibliotecarioAutorizado() {
+        LivroProxy proxy = new LivroProxy(50);
+        Bibliotecario bibliotecario = new Bibliotecario(2, "Roberto");
         assertEquals(Arrays.asList(80.0f, 120.0f), proxy.obterDadosPatrimoniais(bibliotecario));
     }
 
     @Test
-    void deveRetornarExcecaoAcessoPatrimonialNaoAutorizado() {
+    void deveRetornarExcecaoParaAcessoPatrimonialNaoAutorizado() {
         try {
-            LivroProxy proxy = new LivroProxy(10);
+            LivroProxy proxy = new LivroProxy(50);
             proxy.obterDadosPatrimoniais(null);
             fail();
         } catch (IllegalArgumentException e) {

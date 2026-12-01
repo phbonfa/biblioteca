@@ -6,10 +6,29 @@ import static org.junit.jupiter.api.Assertions.*;
 class ClienteBuilderTest {
 
     @Test
-    void deveRetornarExcecaoParaClienteSemMatricula() {
+    void deveConstruirClienteValido() {
+        Cliente cliente = new ClienteBuilder()
+                .setMatricula(123)
+                .setNome("Ana Paula")
+                .setEmail("ana@ufjf.br")
+                .setSaldoDevedor(10.0f)
+                .setTotalGasto(50.0f)
+                .build();
+
+        assertEquals(123, cliente.getMatricula());
+        assertEquals("Ana Paula", cliente.getNome());
+        assertEquals("ana@ufjf.br", cliente.getEmail());
+        assertEquals(10.0f, cliente.getSaldoDevedor(), 0.01f);
+        assertEquals(50.0f, cliente.getTotalGasto(), 0.01f);
+    }
+
+    @Test
+    void deveRetornarExcecaoParaMatriculaInvalida() {
         try {
-            ClienteBuilder builder = new ClienteBuilder();
-            builder.setNome("Carlos").build();
+            new ClienteBuilder()
+                    .setMatricula(0)
+                    .setNome("Ana Paula")
+                    .build();
             fail();
         } catch (IllegalArgumentException e) {
             assertEquals("Matrícula inválida", e.getMessage());
@@ -17,28 +36,15 @@ class ClienteBuilderTest {
     }
 
     @Test
-    void deveRetornarExcecaoParaClienteSemNome() {
+    void deveRetornarExcecaoParaNomeObrigatorio() {
         try {
-            ClienteBuilder builder = new ClienteBuilder();
-            builder.setMatricula(202).build();
+            new ClienteBuilder()
+                    .setMatricula(123)
+                    .setNome("")
+                    .build();
             fail();
         } catch (IllegalArgumentException e) {
             assertEquals("Nome obrigatório", e.getMessage());
         }
-    }
-
-    @Test
-    void deveRetornarClienteValido() {
-        Cliente cliente = new ClienteBuilder()
-                .setMatricula(202)
-                .setNome("Carlos Souza")
-                .setEmail("carlos@ufjf.br")
-                .setSaldoDevedor(10.0f)
-                .setTotalGasto(150.0f)
-                .build();
-
-        assertNotNull(cliente);
-        assertEquals(202, cliente.getMatricula());
-        assertEquals("Carlos Souza", cliente.getNome());
     }
 }

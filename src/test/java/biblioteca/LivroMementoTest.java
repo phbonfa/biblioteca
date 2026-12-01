@@ -1,44 +1,36 @@
 package biblioteca;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class LivroMementoTest {
 
-    private Livro livro;
-    private HistoricoLivro historico;
-
-    @BeforeEach
-    void setUp() {
-        MetadadoCompartilhado meta = new MetadadoCompartilhado("Ficção", "Rocco");
-        this.livro = new Livro(5, "Duna", "Frank Herbert", 60.0f, 95.0f, meta) {
-            @Override
-            public String aceitar(AcervoVisitor visitor) {
-                return visitor.visitarLivro(this);
-            }
-        };
-        this.historico = new HistoricoLivro();
-    }
-
     @Test
-    void deveDesfazerVendaAcidentalRestaurandoEstadoAnterior() {
+    void deveSalvarERestaurarEstadosAnterioresDoLivro() {
+        MetadadoCompartilhado meta = MetadadoFactory.getMetadado("Tecnologia", "Novatec");
+        LivroFisico livro = new LivroFisico(1, "Título Original", "Autor A", 40.0f, 60.0f, meta);
+        HistoricoLivro historico = new HistoricoLivro();
+
+        historico.salvar(livro.salvarEstado());
+
+        livro.setTitulo("Título Alterado");
         livro.disponibilizar();
         historico.salvar(livro.salvarEstado());
 
-        // Venda realizada por engano
-        livro.vender();
-        livro.setTitulo("Duna (Alterado)");
-        assertEquals(LivroEstadoVendido.getInstance(), livro.getEstado());
+        livro.setTitulo("Título Errado");
 
-        // Restaura via Memento
         livro.restaurarEstado(historico.desfazer());
+        assertEquals("Título Alterado", livro.getTitulo());
         assertEquals(LivroEstadoDisponivel.getInstance(), livro.getEstado());
-        assertEquals("Duna", livro.getTitulo());
+
+        livro.restaurarEstado(historico.desfazer());
+        assertEquals("Título Original", livro.getTitulo());
+        assertEquals(LivroEstadoCadastrado.getInstance(), livro.getEstado());
     }
 
     @Test
-    void deveLancarExcecaoAoDesfazerHistoricoVazio() {
+    void deveRetornarExcecaoQuandoHistoricoEstiverVazio() {
+        HistoricoLivro historico = new HistoricoLivro();
         try {
             historico.desfazer();
             fail();

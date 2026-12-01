@@ -14,6 +14,7 @@ class RelatorioPatrimonialVisitorTest {
         String esperado = "LivroFísico{codigo=1, titulo='Engenharia de Software', paginas=720, valorAquisicao=100.0, valorDepreciado=80.0}";
 
         assertEquals(esperado, visitor.exibir(livroFisico));
+        assertEquals(esperado, visitor.visitarLivroFisico(livroFisico));
     }
 
     @Test
@@ -25,5 +26,6 @@ class RelatorioPatrimonialVisitorTest {
         String esperado = "LivroDigital{codigo=2, titulo='Memórias Póstumas', formato='EPUB', dominioPublico=true, valorLicenca=0.0}";
 
         assertEquals(esperado, visitor.exibir(livroDigital));
+        assertEquals(esperado, visitor.visitarLivroDigital(livroDigital));
     }
 }

@@ -11,32 +11,32 @@ class ClienteProxyTest {
     void setUp() {
         BD.getInstance().limparBanco();
         Cliente cliente = new ClienteBuilder()
-                .setMatricula(1)
-                .setNome("Mariana")
-                .setEmail("mariana@email.com")
-                .setSaldoDevedor(15.5f)
-                .setTotalGasto(200.0f)
+                .setMatricula(10)
+                .setNome("Carlos")
+                .setEmail("carlos@ufjf.br")
+                .setSaldoDevedor(15.0f)
+                .setTotalGasto(120.0f)
                 .build();
         BD.getInstance().addCliente(cliente);
     }
 
     @Test
-    void deveRetornarDadosPublicosCliente() {
-        ClienteProxy proxy = new ClienteProxy(1);
-        assertEquals(Arrays.asList("1", "Mariana", "mariana@email.com"), proxy.obterDadosPublicos());
+    void deveRetornarDadosPublicosDoCliente() {
+        ClienteProxy proxy = new ClienteProxy(10);
+        assertEquals(Arrays.asList("10", "Carlos", "carlos@ufjf.br"), proxy.obterDadosPublicos());
     }
 
     @Test
-    void deveRetornarHistoricoFinanceiroParaBibliotecario() {
-        Bibliotecario bibliotecario = new Bibliotecario(10, "João");
-        ClienteProxy proxy = new ClienteProxy(1);
-        assertEquals(Arrays.asList(15.5f, 200.0f), proxy.obterHistoricoFinanceiro(bibliotecario));
+    void deveRetornarHistoricoFinanceiroParaBibliotecarioAutorizado() {
+        ClienteProxy proxy = new ClienteProxy(10);
+        Bibliotecario bibliotecario = new Bibliotecario(1, "Fernanda");
+        assertEquals(Arrays.asList(15.0f, 120.0f), proxy.obterHistoricoFinanceiro(bibliotecario));
     }
 
     @Test
-    void deveRetornarExcecaoUsuarioNaoAutorizado() {
+    void deveRetornarExcecaoParaUsuarioNaoAutorizado() {
         try {
-            ClienteProxy proxy = new ClienteProxy(1);
+            ClienteProxy proxy = new ClienteProxy(10);
             proxy.obterHistoricoFinanceiro(null);
             fail();
         } catch (IllegalArgumentException e) {

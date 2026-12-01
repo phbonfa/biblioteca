@@ -11,6 +11,7 @@ public abstract class Livro extends Observable implements ILivro, ItemAcervo, Cl
     private String autor;
     private Float valorAquisicao;
     private Float valorReposicao;
+    private PrecoReal precoVenda;
 
     private MetadadoCompartilhado metadado;
     private LivroEstado estado;
@@ -25,6 +26,7 @@ public abstract class Livro extends Observable implements ILivro, ItemAcervo, Cl
         this.autor = autor;
         this.valorAquisicao = valorAquisicao;
         this.valorReposicao = valorReposicao;
+        this.precoVenda = new PrecoReal(valorReposicao != null ? valorReposicao : 0.0f);
         this.metadado = metadado;
         this.taxaDiaria = 2.0;
         this.estado = LivroEstadoCadastrado.getInstance();
@@ -37,10 +39,28 @@ public abstract class Livro extends Observable implements ILivro, ItemAcervo, Cl
         this.autor = objeto.autor;
         this.valorAquisicao = objeto.valorAquisicao;
         this.valorReposicao = objeto.valorReposicao;
+        this.precoVenda = objeto.precoVenda;
         this.metadado = objeto.metadado;
         this.estado = objeto.estado;
         this.diasAtraso = objeto.diasAtraso;
         this.taxaDiaria = objeto.taxaDiaria;
+    }
+
+    public void definirPrecoEmDolar(IPrecoMoeda precoDolar, float cotacaoDolar) {
+        MoedaAdapter adapter = new MoedaAdapter(precoDolar, cotacaoDolar);
+        this.precoVenda = adapter;
+        this.valorReposicao = adapter.getValorReal();
+    }
+
+    public PrecoReal getPrecoVenda() {
+        return precoVenda;
+    }
+
+    public void setPrecoVenda(PrecoReal precoVenda) {
+        this.precoVenda = precoVenda;
+        if (precoVenda != null) {
+            this.valorReposicao = precoVenda.getValorReal();
+        }
     }
 
     @Override
@@ -116,6 +136,7 @@ public abstract class Livro extends Observable implements ILivro, ItemAcervo, Cl
         this.autor = memento.getAutor();
         this.valorAquisicao = memento.getValorAquisicao();
         this.valorReposicao = memento.getValorReposicao();
+        this.precoVenda = new PrecoReal(this.valorReposicao != null ? this.valorReposicao : 0.0f);
         this.estado = memento.getEstadoSalvo();
     }
 
@@ -173,6 +194,9 @@ public abstract class Livro extends Observable implements ILivro, ItemAcervo, Cl
 
     public void setValorReposicao(Float valorReposicao) {
         this.valorReposicao = valorReposicao;
+        if (this.precoVenda != null) {
+            this.precoVenda.setValorReal(valorReposicao != null ? valorReposicao : 0.0f);
+        }
     }
 
     public MetadadoCompartilhado getMetadado() {
