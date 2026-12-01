@@ -9,6 +9,7 @@ public class Bibliotecario extends FuncionarioAprovador {
         this.registro = registro;
         this.nome = nome;
         this.listaSolicitacoes.add("Desconto Especial");
+        this.politicasDesconto.put("Desconto Especial", 0.20f);
         this.listaSolicitacoes.add("Empréstimo Obra Rara");
     }
 

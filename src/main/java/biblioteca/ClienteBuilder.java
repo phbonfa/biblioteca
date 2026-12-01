@@ -40,6 +40,9 @@ public class ClienteBuilder {
         if (this.cliente.getNome() == null || this.cliente.getNome().trim().isEmpty()) {
             throw new IllegalArgumentException("Nome obrigatório");
         }
+        if (this.cliente.getEmail() == null || !this.cliente.getEmail().contains("@")) {
+            throw new IllegalArgumentException("E-mail inválido");
+        }
         return this.cliente;
     }
 }

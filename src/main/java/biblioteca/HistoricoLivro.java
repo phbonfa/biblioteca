@@ -1,9 +1,10 @@
 package biblioteca;
 
-import java.util.Stack;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
 public class HistoricoLivro {
-    private Stack<LivroMemento> historico = new Stack<>();
+    private Deque<LivroMemento> historico = new ArrayDeque<>();
 
     public void salvar(LivroMemento memento) {
         this.historico.push(memento);

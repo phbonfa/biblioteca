@@ -11,22 +11,31 @@ public class ClienteProxy implements ICliente {
         this.matricula = matricula;
     }
 
+    private Cliente carregarCliente() {
+        if (this.clienteReal == null) {
+            Cliente encontrado = BD.getInstance().getCliente(this.matricula);
+            if (encontrado == null) {
+                throw new IllegalArgumentException("Cliente não encontrado");
+            }
+            this.clienteReal = encontrado;
+        }
+        return this.clienteReal;
+    }
+
+    public boolean isCarregado() {
+        return this.clienteReal != null;
+    }
+
     @Override
     public List<String> obterDadosPublicos() {
-        if (this.clienteReal == null) {
-            this.clienteReal = new Cliente(this.matricula);
-        }
-        return this.clienteReal.obterDadosPublicos();
+        return carregarCliente().obterDadosPublicos();
     }
 
     @Override
     public List<Float> obterHistoricoFinanceiro(Bibliotecario bibliotecario) {
-        if (bibliotecario == null) {
+        if (bibliotecario == null || bibliotecario.getRegistro() <= 0) {
             throw new IllegalArgumentException("Bibliotecário não autorizado");
         }
-        if (this.clienteReal == null) {
-            this.clienteReal = new Cliente(this.matricula);
-        }
-        return this.clienteReal.obterHistoricoFinanceiro(bibliotecario);
+        return carregarCliente().obterHistoricoFinanceiro(bibliotecario);
     }
 }

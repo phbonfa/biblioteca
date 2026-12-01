@@ -4,7 +4,7 @@ public class PedidoOnlineDigital extends ProcessamentoPedido {
 
     @Override
     protected void validarCanalEMidia(Livro livro, boolean venda) {
-        if (!(livro instanceof LivroDigital)) {
+        if (!livro.aceitaCanalOnline()) {
             throw new IllegalArgumentException("Canal online aceita apenas livros digitais");
         }
         LivroDigital digital = (LivroDigital) livro;

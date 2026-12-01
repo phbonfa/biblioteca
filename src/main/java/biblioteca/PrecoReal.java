@@ -1,6 +1,6 @@
 package biblioteca;
 
-public class PrecoReal {
+public class PrecoReal implements Cloneable {
 
     private float valorReal;
 
@@ -17,5 +17,14 @@ public class PrecoReal {
 
     public void setValorReal(float valorReal) {
         this.valorReal = valorReal;
+    }
+
+    @Override
+    public PrecoReal clone() {
+        try {
+            return (PrecoReal) super.clone();
+        } catch (CloneNotSupportedException e) {
+            return new PrecoReal(this.valorReal);
+        }
     }
 }

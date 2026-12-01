@@ -11,22 +11,31 @@ public class LivroProxy implements ILivro {
         this.codigo = codigo;
     }
 
+    private Livro carregarLivro() {
+        if (this.livroReal == null) {
+            Livro encontrado = BD.getInstance().getLivro(this.codigo);
+            if (encontrado == null) {
+                throw new IllegalArgumentException("Livro não encontrado");
+            }
+            this.livroReal = encontrado;
+        }
+        return this.livroReal;
+    }
+
+    public boolean isCarregado() {
+        return this.livroReal != null;
+    }
+
     @Override
     public List<String> obterDadosCatalograficos() {
-        if (this.livroReal == null) {
-            this.livroReal = BD.getInstance().getLivro(this.codigo);
-        }
-        return this.livroReal.obterDadosCatalograficos();
+        return carregarLivro().obterDadosCatalograficos();
     }
 
     @Override
     public List<Float> obterDadosPatrimoniais(Bibliotecario bibliotecario) {
-        if (bibliotecario == null) {
+        if (bibliotecario == null || bibliotecario.getRegistro() <= 0) {
             throw new IllegalArgumentException("Bibliotecário não autorizado");
         }
-        if (this.livroReal == null) {
-            this.livroReal = BD.getInstance().getLivro(this.codigo);
-        }
-        return this.livroReal.obterDadosPatrimoniais(bibliotecario);
+        return carregarLivro().obterDadosPatrimoniais(bibliotecario);
     }
 }

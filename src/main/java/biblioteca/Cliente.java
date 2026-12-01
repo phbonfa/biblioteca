@@ -13,27 +13,12 @@ public class Cliente implements ICliente, Observer {
     private Float saldoDevedor;
     private Float totalGasto;
     private String ultimaNotificacao;
+    private AtendimentoMediator mediator;
 
-    public Cliente() {
+    Cliente() {
         this.saldoDevedor = 0.0f;
         this.totalGasto = 0.0f;
-    }
-
-    public Cliente(int matricula, String nome, String email, Float saldoDevedor, Float totalGasto) {
-        this.matricula = matricula;
-        this.nome = nome;
-        this.email = email;
-        this.saldoDevedor = saldoDevedor;
-        this.totalGasto = totalGasto;
-    }
-
-    public Cliente(int matricula) {
-        this.matricula = matricula;
-        Cliente objeto = BD.getInstance().getCliente(matricula);
-        this.nome = objeto.nome;
-        this.email = objeto.email;
-        this.saldoDevedor = objeto.saldoDevedor;
-        this.totalGasto = objeto.totalGasto;
+        this.mediator = AtendimentoMediator.getInstance();
     }
 
     @Override
@@ -48,14 +33,28 @@ public class Cliente implements ICliente, Observer {
 
     @Override
     public void update(Observable livro, Object arg) {
-        this.ultimaNotificacao = String.valueOf(arg);
+        if (arg != null) {
+            this.ultimaNotificacao = arg.toString();
+        }
+    }
+
+    public void entrarFilaEspera(Livro livro) {
+        this.mediator.registrarInteresseLivro(this, livro);
+    }
+
+    public String solicitarAtendimento(AtendenteBalcao atendente, CanalOperacaoFactory canalFactory,
+                                       Livro livro, String tipoOperacao,
+                                       String solicitacaoEspecial, PagamentoStrategy pagamento) {
+        return this.mediator.processarSolicitacaoCliente(
+                this, atendente, canalFactory, livro, tipoOperacao, solicitacaoEspecial, pagamento
+        );
     }
 
     public int getMatricula() {
         return matricula;
     }
 
-    public void setMatricula(int matricula) {
+    void setMatricula(int matricula) {
         this.matricula = matricula;
     }
 
@@ -93,5 +92,13 @@ public class Cliente implements ICliente, Observer {
 
     public String getUltimaNotificacao() {
         return ultimaNotificacao;
+    }
+
+    public AtendimentoMediator getMediator() {
+        return mediator;
+    }
+
+    public void setMediator(AtendimentoMediator mediator) {
+        this.mediator = mediator;
     }
 }

@@ -17,12 +17,39 @@ public class MoedaAdapter extends PrecoReal {
         this(precoDolar, 5.0f);
     }
 
+    @Override
+    public float getValorReal() {
+        if (this.precoDolar != null) {
+            return recuperarValorEmReal();
+        }
+        return super.getValorReal();
+    }
+
+    @Override
+    public void setValorReal(float valorReal) {
+        super.setValorReal(valorReal);
+        if (this.precoDolar != null && this.cotacaoDolar > 0) {
+            this.precoDolar.setValor(valorReal / this.cotacaoDolar);
+        }
+    }
+
     public float recuperarValorEmReal() {
-        this.setValorReal(this.precoDolar.getValor() * this.cotacaoDolar);
-        return this.getValorReal();
+        float convertido = this.precoDolar.getValor() * this.cotacaoDolar;
+        super.setValorReal(convertido);
+        return convertido;
     }
 
     public void salvarValorEmDolar() {
-        this.precoDolar.setValor(this.getValorReal() / this.cotacaoDolar);
+        this.precoDolar.setValor(super.getValorReal() / this.cotacaoDolar);
+    }
+
+    @Override
+    public MoedaAdapter clone() {
+        IPrecoMoeda dolarCopia = null;
+        if (this.precoDolar != null) {
+            dolarCopia = new PrecoDolarAdaptee();
+            dolarCopia.setValor(this.precoDolar.getValor());
+        }
+        return new MoedaAdapter(dolarCopia, this.cotacaoDolar);
     }
 }

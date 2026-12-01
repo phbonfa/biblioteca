@@ -8,6 +8,7 @@ public class DiretorBiblioteca extends FuncionarioAprovador {
         this.nome = nome;
         this.listaSolicitacoes.add("Descarte Acervo");
         this.listaSolicitacoes.add("Isenção Multa Total");
+        this.politicasDesconto.put("Isenção Multa Total", 1.00f);
         setSuperior(superior);
     }
 

@@ -16,6 +16,11 @@ public class MetadadoFactory {
         return metadado;
     }
 
-    public static int getTotalMetadados() { return metadados.size(); }
-    public static void limparPool() { metadados.clear(); }
+    public static int getTotalMetadados() {
+        return metadados.size();
+    }
+
+    public static void limparPool() {
+        metadados.clear();
+    }
 }

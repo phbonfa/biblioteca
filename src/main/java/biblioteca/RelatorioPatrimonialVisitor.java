@@ -1,10 +1,19 @@
 package biblioteca;
 
-
 public class RelatorioPatrimonialVisitor implements AcervoVisitor {
 
-    public String exibir(Livro livro) {
-        return livro.aceitar(this);
+    public String exibir(ItemAcervo item) {
+        return item.aceitar(this);
+    }
+
+    @Override
+    public String visitarSecao(SecaoAcervo secao) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("[Patrimônio Seção: ").append(secao.getNome()).append("]\n");
+        for (ItemAcervo item : secao.getItens()) {
+            sb.append(item.aceitar(this)).append("\n");
+        }
+        return sb.toString().trim();
     }
 
     @Override

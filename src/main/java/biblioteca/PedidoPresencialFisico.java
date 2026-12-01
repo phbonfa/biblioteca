@@ -4,7 +4,7 @@ public class PedidoPresencialFisico extends ProcessamentoPedido {
 
     @Override
     protected void validarCanalEMidia(Livro livro, boolean venda) {
-        if (!(livro instanceof LivroFisico)) {
+        if (!livro.aceitaCanalPresencial()) {
             throw new IllegalArgumentException("Canal presencial aceita apenas livros físicos");
         }
     }

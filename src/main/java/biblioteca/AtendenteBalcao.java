@@ -8,6 +8,7 @@ public class AtendenteBalcao extends FuncionarioAprovador {
     public AtendenteBalcao(String nome, FuncionarioAprovador superior) {
         this.nome = nome;
         this.listaSolicitacoes.add("Desconto Simples");
+        this.politicasDesconto.put("Desconto Simples", 0.10f);
         this.listaSolicitacoes.add("Renovação Simples");
         setSuperior(superior);
     }
