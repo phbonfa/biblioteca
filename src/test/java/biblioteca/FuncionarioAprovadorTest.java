@@ -1,5 +1,9 @@
 package biblioteca;
 
+import biblioteca.atendimento.AtendenteBalcao;
+import biblioteca.atendimento.Bibliotecario;
+import biblioteca.atendimento.DiretorBiblioteca;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;

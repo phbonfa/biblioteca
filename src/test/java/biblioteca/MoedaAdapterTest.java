@@ -1,5 +1,9 @@
 package biblioteca;
 
+import biblioteca.pagamento.IPrecoMoeda;
+import biblioteca.pagamento.MoedaAdapter;
+import biblioteca.pagamento.PrecoDolarAdaptee;
+
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

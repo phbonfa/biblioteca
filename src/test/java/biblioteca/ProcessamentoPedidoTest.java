@@ -1,5 +1,18 @@
 package biblioteca;
 
+import biblioteca.acervo.MetadadoCompartilhado;
+import biblioteca.acervo.MetadadoFactory;
+import biblioteca.cliente.Cliente;
+import biblioteca.cliente.ClienteBuilder;
+import biblioteca.dados.BD;
+import biblioteca.livro.LivroDigital;
+import biblioteca.livro.LivroFisico;
+import biblioteca.livro.estado.LivroEstadoAlugado;
+import biblioteca.livro.estado.LivroEstadoVendido;
+import biblioteca.pedido.PedidoOnlineDigital;
+import biblioteca.pedido.PedidoPresencialFisico;
+import biblioteca.pedido.ProcessamentoPedido;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;

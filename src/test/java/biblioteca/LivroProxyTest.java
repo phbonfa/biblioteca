@@ -1,5 +1,12 @@
 package biblioteca;
 
+import biblioteca.acervo.MetadadoCompartilhado;
+import biblioteca.acervo.MetadadoFactory;
+import biblioteca.atendimento.Bibliotecario;
+import biblioteca.dados.BD;
+import biblioteca.livro.LivroFisico;
+import biblioteca.livro.LivroProxy;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.util.Arrays;

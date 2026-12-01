@@ -1,5 +1,17 @@
 package biblioteca;
 
+import biblioteca.acervo.MetadadoCompartilhado;
+import biblioteca.livro.LivroDigital;
+import biblioteca.livro.LivroFisico;
+import biblioteca.livro.estado.LivroEstadoAlugado;
+import biblioteca.livro.estado.LivroEstadoCadastrado;
+import biblioteca.livro.estado.LivroEstadoDescartado;
+import biblioteca.livro.estado.LivroEstadoDisponivel;
+import biblioteca.livro.estado.LivroEstadoEmRestauracao;
+import biblioteca.livro.estado.LivroEstadoExtraviado;
+import biblioteca.livro.estado.LivroEstadoReservado;
+import biblioteca.livro.estado.LivroEstadoVendido;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;

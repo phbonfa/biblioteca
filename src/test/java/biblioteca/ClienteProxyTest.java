@@ -1,5 +1,11 @@
 package biblioteca;
 
+import biblioteca.atendimento.Bibliotecario;
+import biblioteca.cliente.Cliente;
+import biblioteca.cliente.ClienteBuilder;
+import biblioteca.cliente.ClienteProxy;
+import biblioteca.dados.BD;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.util.Arrays;

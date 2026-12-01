@@ -1,5 +1,14 @@
 package biblioteca;
 
+import biblioteca.acervo.MetadadoCompartilhado;
+import biblioteca.acervo.MetadadoFactory;
+import biblioteca.livro.Livro;
+import biblioteca.livro.LivroDigital;
+import biblioteca.livro.LivroFisico;
+import biblioteca.pedido.CanalOnlineFactory;
+import biblioteca.pedido.CanalOperacaoFactory;
+import biblioteca.pedido.CanalPresencialFactory;
+
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

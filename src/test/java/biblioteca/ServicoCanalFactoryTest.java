@@ -1,5 +1,8 @@
 package biblioteca;
 
+import biblioteca.pedido.IOperacaoCanal;
+import biblioteca.pedido.ServicoCanalFactory;
+
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

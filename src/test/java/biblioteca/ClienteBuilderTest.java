@@ -1,5 +1,8 @@
 package biblioteca;
 
+import biblioteca.cliente.Cliente;
+import biblioteca.cliente.ClienteBuilder;
+
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

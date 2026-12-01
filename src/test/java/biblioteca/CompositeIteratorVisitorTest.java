@@ -1,5 +1,14 @@
 package biblioteca;
 
+import biblioteca.acervo.ExportadorCatalogoVisitor;
+import biblioteca.acervo.Inventario;
+import biblioteca.acervo.MetadadoCompartilhado;
+import biblioteca.acervo.MetadadoFactory;
+import biblioteca.acervo.RelatorioPatrimonialVisitor;
+import biblioteca.acervo.SecaoAcervo;
+import biblioteca.livro.LivroDigital;
+import biblioteca.livro.LivroFisico;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;

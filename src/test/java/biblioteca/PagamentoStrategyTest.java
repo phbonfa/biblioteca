@@ -1,5 +1,13 @@
 package biblioteca;
 
+import biblioteca.pagamento.CaixaLivraria;
+import biblioteca.pagamento.IPrecoMoeda;
+import biblioteca.pagamento.MoedaAdapter;
+import biblioteca.pagamento.PagamentoCartao;
+import biblioteca.pagamento.PagamentoDinheiro;
+import biblioteca.pagamento.PagamentoPix;
+import biblioteca.pagamento.PrecoDolarAdaptee;
+
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
